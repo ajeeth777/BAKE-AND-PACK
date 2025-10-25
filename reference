@@ -1,0 +1,21 @@
+let navlinks = document.querySelectorAll('nav a');
+let sections = document.querySelectorAll('section');
+
+navlinks.forEach(link => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault(); // Prevent default jump
+
+        // Remove 'active' from all sections
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Get the target section ID (without the #)
+        let targetId = link.getAttribute('href').substring(1);
+
+        // Add 'active' to the target section
+        let targetSection = document.getElementById(targetId);
+        if(targetSection){
+            targetSection.classList.add('active');
+        }
+    });
+});
+
